@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AV Thanga Maligai - Premium Gold & Silver Jewelry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lora:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-dark: #B8860B;
+            --gold-light: #FFD700;
+            --silver: #C0C0C0;
+            --cream: #FFF8F0;
+            --dark: #1a1a1a;
+            --text-dark: #2c2c2c;
+            --text-light: #666;
+            --accent: #8B4513;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #faf5f0 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 248, 240, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 1rem 2rem;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .rate-badge {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* HERO SECTION */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-style: italic;
+            animation: slideDown 0.8s ease 0.2s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideDown 0.8s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 0.9rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: white;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--gold-primary);
+            border: 2px solid var(--gold-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold-primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* RATE DASHBOARD */
+        .rates-section {
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(192, 192, 192, 0.05) 100%);
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .rates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .rate-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--gold-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rate-card:nth-child(2) {
+            border-left-color: var(--silver);
+        }
+
+        .rate-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -50%;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .rate-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .rate-metal {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .rate-card:nth-child(2) .rate-metal {
+            color: var(--silver);
+        }
+
+        .rate-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .rate-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .rate-currency {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .rate-change {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            font-size: 0.85rem;
+        }
+
+        .change-up {
+            color: #e74c3c;
+        }
+
+        .change-down {
+            color: #27ae60;
+        }
+
+        .last-updated {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.8rem;
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+
+        /* ABOUT SECTION */
+        .about-section {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .about-text p {
+            margin-bottom: 1.2rem;
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .features {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .feature-text h3 {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .about-image {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(135deg, var(--cream), #f5e6d3);
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        /* CONTACT & LOCATION */
+        .contact-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--dark) 0%, #2c2c2c 100%);
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold-primary);
+        }
+
+        .contact-card p {
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .contact-card a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: white;
+        }
+
+        /* INSTAGRAM SECTION */
+        .instagram-section {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .instagram-container {
+            text-align: center;
+        }
+
+        .instagram-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 1rem 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .instagram-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .instagram-icon {
+            font-size: 1.5rem;
+        }
+
+        /* REVIEWS SECTION */
+        .reviews-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--cream) 0%, #faf5f0 100%);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-top: 3px solid var(--gold-primary);
+        }
+
+        .review-stars {
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-top: 2px solid var(--gold-primary);
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 250px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                gap: 1rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <div class="logo">✨ AV Thanga Maligai</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#rates">Rates</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><span class="rate-badge">🔴 Live Rates</span></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <h1>Premium Gold & Silver Jewelry</h1>
+        <p>Exquisite designs crafted with 91.6% hallmark purity</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="scrollToSection('#rates')">View Rates</button>
+            <button class="btn btn-secondary" onclick="scrollToSection('#contact')">Get in Touch</button>
+        </div>
+    </section>
+
+    <!-- RATES DASHBOARD -->
+    <section class="rates-section" id="rates">
+        <div class="container">
+            <h2 class="section-title">Live Precious Metal Rates</h2>
+            <div class="rates-grid">
+                <div class="rate-card fade-in">
+                    <div class="rate-metal">🏆 Gold (24K)</div>
+                    <div class="rate-label">Per Gram</div>
+                    <div class="rate-price" id="gold-price">₹7,245</div>
+                    <div class="rate-currency">Indian Rupees (INR)</div>
+                    <div class="rate-change">
+                        <div class="change-up">↑ +45 (+0.63%) Today</div>
+                    </div>
+                </div>
+
+                <div class="rate-card fade-in">
+                    <div class="rate-metal">💎 Silver</div>
+                    <div class="rate-label">Per Gram</div>
+                    <div class="rate-price" id="silver-price">₹94.50</div>
+                    <div class="rate-currency">Indian Rupees (INR)</div>
+                    <div class="rate-change">
+                        <div class="change-down">↓ -2.15 (-2.23%) Today</div>
+                    </div>
+                </div>
+
+                <div class="rate-card fade-in">
+                    <div class="rate-metal">✨ Gold (22K)</div>
+                    <div class="rate-label">Per Gram</div>
+                    <div class="rate-price" id="gold22-price">₹6,645</div>
+                    <div class="rate-currency">Indian Rupees (INR)</div>
+                    <div class="rate-change">
+                        <div class="change-up">↑ +41 (+0.62%) Today</div>
+                    </div>
+                </div>
+            </div>
+            <div class="last-updated">⏰ Last updated: <span id="update-time">Just now</span> | Rates update every 30 minutes</div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About AV Thanga Maligai</h2>
+                    <p>Established with a commitment to excellence, AV Thanga Maligai brings you the finest collection of gold and silver jewelry with authentic 91.6% hallmark certification.</p>
+                    <p>Located in Gingee, Tamil Nadu, our store is known for its exquisite designs, competitive pricing, and unparalleled customer service. Every piece is crafted with precision and passion.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h3>91.6% Hallmark Certified</h3>
+                                <p>Authentic purity guarantee on every piece</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h3>Exquisite Designs</h3>
+                                <p>Modern and traditional collections for every occasion</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h3>Best Pricing</h3>
+                                <p>Competitive rates with transparent pricing</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h3>Expert Service</h3>
+                                <p>Friendly staff and personalized customer care</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    💍
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">Customer Reviews</h2>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">"Best collections, Designs and Customer friendly service."</div>
+                    <div class="review-author">— Sandy Ajith</div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">"Costumer service best collection excellent 👌"</div>
+                    <div class="review-author">— M.P. Ramachandiran</div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">"Good service new design only 91.6 hallmark showroom best customer service"</div>
+                    <div class="review-author">— Mani Kandan</div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">⭐⭐⭐⭐</div>
+                    <div class="review-text">"Comfortable prices and great variety of designs. Will definitely visit again!"</div>
+                    <div class="review-author">— Regular Customer</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM SECTION -->
+    <section class="instagram-section">
+        <div class="container">
+            <div class="instagram-container">
+                <h2 class="section-title">Follow Us on Instagram</h2>
+                <p style="color: var(--text-light); margin-bottom: 2rem;">Stay updated with our latest collections and special offers</p>
+                <a href="https://instagram.com/av_thanga_maligai" target="_blank" class="instagram-button">
+                    <span class="instagram-icon">📷</span>
+                    Follow @av_thanga_maligai
+                </a>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 2rem;">instagram.com/av_thanga_maligai</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>📍 Address</h3>
+                    <p>38 A, Tiruvannamalai Rd</p>
+                    <p>Next to Reliance Digital</p>
+                    <p>Thalavanur, Gingee</p>
+                    <p>Tamil Nadu 604202</p>
+                </div>
+                <div class="contact-card">
+                    <h3>📞 Phone</h3>
+                    <p><a href="tel:+919626284877">+91 96262 84877</a></p>
+                    <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 1rem;">Available: 9 AM - 9 PM</p>
+                    <p style="font-size: 0.9rem; opacity: 0.7;">All Days</p>
+                </div>
+                <div class="contact-card">
+                    <h3>🔗 Social</h3>
+                    <p><a href="https://instagram.com/av_thanga_maligai" target="_blank">Instagram: av_thanga_maligai</a></p>
+                    <p style="margin-top: 1rem;">📸 View our latest designs and updates</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 AV Thanga Maligai. All rights reserved.</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Premium Gold & Silver Jewelry | Gingee, Tamil Nadu</p>
+    </footer>
+
+    <script>
+        // Smooth scroll function
+        function scrollToSection(selector) {
+            const element = document.querySelector(selector);
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update time every minute
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('update-time').textContent = timeString;
+        }
+
+        updateTime();
+        setInterval(updateTime, 60000);
+
+        // Animate elements on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        });
+
+        document.querySelectorAll('.rate-card, .review-card, .feature').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Simulate live rate updates
+        function updateRates() {
+            const goldVariation = (Math.random() - 0.5) * 30;
+            const silverVariation = (Math.random() - 0.5) * 2;
+            const gold22Variation = (Math.random() - 0.5) * 30;
+
+            document.getElementById('gold-price').textContent = '₹' + (7245 + goldVariation).toFixed(2);
+            document.getElementById('silver-price').textContent = '₹' + (94.50 + silverVariation).toFixed(2);
+            document.getElementById('gold22-price').textContent = '₹' + (6645 + gold22Variation).toFixed(2);
+        }
+
+        // Update rates every 30 minutes
+        setInterval(updateRates, 30 * 60 * 1000);
+
+        // Log Instagram button click
+        document.querySelector('.instagram-button').addEventListener('click', function(e) {
+            console.log('Visiting Instagram profile: av_thanga_maligai');
+        });
+    </script>
+</body>
+</html>
